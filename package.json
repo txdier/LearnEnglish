@@ -1,0 +1,38 @@
+{
+  "name": "learn-english",
+  "version": "1.0.0",
+  "description": "英语词汇学习系统 - 基于 Cloudflare Workers",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "dev:web": "vite --config frontend/vite.config.ts --host 127.0.0.1 --port 5173",
+    "deploy": "wrangler deploy",
+    "build:web": "vite build --config frontend/vite.config.ts",
+    "build": "npm run build:web && npm run check:types",
+    "check:types": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p frontend/tsconfig.json",
+    "test:unit": "vitest run",
+    "db:migrations:list": "wrangler d1 migrations list learn-english-db --local",
+    "db:migrations:list:prod": "wrangler d1 migrations list learn-english-db --remote",
+    "db:migrate": "wrangler d1 migrations apply learn-english-db --local",
+    "db:migrate:prod": "wrangler d1 migrations apply learn-english-db --remote",
+    "db:backup:prod": "wrangler d1 export learn-english-db --remote --output backups/d1-backup.sql"
+  },
+  "dependencies": {
+    "hono": "^4.0.0",
+    "lucide-react": "^1.16.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^7.15.1",
+    "resend": "^2.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.0.0",
+    "@types/react": "^18.2.79",
+    "@types/react-dom": "^18.2.25",
+    "@vitejs/plugin-react": "^6.0.2",
+    "typescript": "^5.0.0",
+    "vite": "^8.0.14",
+    "vitest": "^4.1.7",
+    "wrangler": "^3.0.0"
+  }
+}

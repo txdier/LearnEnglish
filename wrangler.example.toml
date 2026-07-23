@@ -1,0 +1,31 @@
+name = "learn-english-api"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+
+[vars]
+JWT_SECRET = "replace-with-a-secret-or-use-wrangler-secret"
+RESEND_API_KEY = "replace-with-resend-api-key-or-use-wrangler-secret"
+EMAIL_FROM = "noreply@example.com"
+AZURE_TTS_KEY = "replace-with-azure-tts-key-or-use-wrangler-secret"
+AZURE_TTS_REGION = "eastus"
+TURNSTILE_SECRET_KEY = "replace-with-turnstile-secret-or-use-wrangler-secret"
+ADMIN_EMAIL = "admin@example.com"
+ADMIN_PASSWORD_HASH = "replace-with-admin-password-hash"
+APP_URL = "https://example.com"
+GEMINI_API_KEY = "replace-with-gemini-api-key-or-use-wrangler-secret"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "learn-english-db"
+database_id = "replace-with-d1-database-id"
+migrations_dir = "./migrations"
+
+[[r2_buckets]]
+binding = "R2"
+bucket_name = "learn-english-audio"
+
+[assets]
+binding = "ASSETS"
+directory = "./frontend/dist"
+not_found_handling = "single-page-application"
+run_worker_first = true
